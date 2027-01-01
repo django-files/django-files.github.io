@@ -56,7 +56,7 @@ jobs:
       - name: "Send Deploy Notification"
         if: ${{ !cancelled() }}
         continue-on-error: true
-        uses: sarisia/actions-status-discord@eb045afee445dc055c18d3d90bd0f244fd062708 # v1.16.0
+        uses: sarisia/actions-status-discord@6503b7955d5dbd166d3800b17ebdb5e0cb965443 # v1.17.1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           description: ${{ steps.deployment.outputs.page_url }}
@@ -85,7 +85,7 @@ jobs:
 
       - name: "Send Discord Notification"
         if: ${{ failure() }}
-        uses: sarisia/actions-status-discord@eb045afee445dc055c18d3d90bd0f244fd062708 # v1.16.0
+        uses: sarisia/actions-status-discord@6503b7955d5dbd166d3800b17ebdb5e0cb965443 # v1.17.1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           description: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
